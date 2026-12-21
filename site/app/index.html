@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self' blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#FFFDF5">
+<title>Inkhorn</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden>Demo with made-up meetings that are already written up. Nothing is recorded or sent anywhere, and changes stay in this tab. <a href="../">About Inkhorn</a></div>
+
+<section id="login" class="login" hidden>
+  <img src="../logo.svg" alt="Inkhorn" width="200" height="60">
+  <form id="login-form">
+    <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+</section>
+
+<div id="shell" class="shell" hidden>
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="#/"><img src="../logo.svg" alt="Inkhorn" width="140" height="42"></a>
+    <a href="#/new" class="btn primary new">New meeting</a>
+    <a href="#/" data-nav="meetings">Meetings</a>
+    <a href="#/actions" data-nav="actions">Action items <span class="count" id="open-count" hidden></span></a>
+    <a href="#/search" data-nav="search">Search</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+    <span class="rec-side" id="rec-side" hidden>Recording</span>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="../shared/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

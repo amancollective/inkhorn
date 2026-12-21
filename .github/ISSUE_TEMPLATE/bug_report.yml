@@ -1,0 +1,34 @@
+name: Something's broken
+description: Inkhorn isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Recording a call
+        - Uploading a recording
+        - Pasting a transcript
+        - The summary and action items
+        - Search
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say how the meeting got in (recorded, uploaded or pasted), which speech-to-text and AI service you use, and what went wrong. Never paste a real transcript or your API keys. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Render, Docker, my own Mac
